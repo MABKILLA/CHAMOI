@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mi Registro Mensual</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#F5F3FF;min-height:100vh;padding:1.5rem 1rem 3rem}
+:root{--lav:#EEEDFE;--lav-m:#7F77DD;--lav-d:#3C3489;--mint:#E1F5EE;--mint-m:#1D9E75;--mint-d:#085041;--pch:#FAECE7;--pch-m:#D85A30;--pch-d:#712B13;--amb:#FAEEDA;--amb-d:#633806;--blu:#E6F1FB;--blu-d:#0C447C;--ros:#FBEAF0;--ros-d:#72243E;--bg:#fff;--bg2:#F9F8FF;--border:#E5E0FF;--text:#1a1523;--muted:#6b6080}
+.wrap{max-width:680px;margin:0 auto}
+.hdr{text-align:center;margin-bottom:1.5rem}
+.hdr h1{font-size:24px;font-weight:600;color:var(--lav-d);margin-bottom:4px}
+.hdr p{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;background:var(--lav);color:var(--lav-d);font-size:13px;font-weight:600;padding:4px 16px;border-radius:20px;margin-top:8px;text-transform:capitalize}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.sc{background:var(--bg);border-radius:16px;padding:16px 12px;text-align:center;border:1.5px solid var(--border);box-shadow:0 2px 12px #7F77DD11}
+.iw{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:20px}
+.ii{background:var(--mint);color:var(--mint-d)}.ig{background:var(--pch);color:var(--pch-d)}.ib{background:var(--lav);color:var(--lav-d)}
+.lbl{font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.amt{font-size:18px;font-weight:700;color:var(--text)}
+.pos{color:var(--mint-d)}.neg{color:var(--pch-d)}
+.fc{background:var(--bg);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1.25rem;box-shadow:0 2px 12px #7F77DD0D}
+.fc h2{font-size:15px;font-weight:600;color:var(--lav-d);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr{display:flex;flex-direction:column;gap:4px}
+.gr label{font-size:12px;color:var(--muted);font-weight:600}
+.gr input,.gr select{border:1.5px solid var(--border);border-radius:10px;padding:9px 11px;font-size:14px;background:var(--bg2);color:var(--text);width:100%;outline:none;transition:border-color .15s}
+.gr input:focus,.gr select:focus{border-color:var(--lav-m);background:#fff}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tb{padding:10px;border-radius:12px;border:2px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;background:var(--bg2);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.ai{background:var(--mint);color:var(--mint-d);border-color:var(--mint-m)}
+.ag{background:var(--pch);color:var(--pch-d);border-color:var(--pch-m)}
+.ab{width:100%;padding:12px;background:var(--lav-m);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;transition:opacity .15s}
+.ab:hover{opacity:.88}
+.lc{background:var(--bg);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem;box-shadow:0 2px 12px #7F77DD0D}
+.lh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.lh h2{font-size:15px;font-weight:600;color:var(--lav-d);display:flex;align-items:center;gap:8px}
+.fr{display:flex;gap:6px;flex-wrap:wrap}
+.fp{padding:5px 13px;border-radius:20px;font-size:12px;border:1.5px solid var(--border);cursor:pointer;background:var(--bg2);color:var(--muted);font-weight:600;transition:all .15s}
+.fp.on{background:var(--lav);color:var(--lav-d);border-color:var(--lav-m)}
+.en{display:grid;grid-template-columns:40px 1fr auto auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1.5px solid #F0EEFF}
+.en:last-child{border-bottom:none}
+.ei{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ei.i{background:var(--mint);color:var(--mint-d)}.ei.g{background:var(--pch);color:var(--pch-d)}
+.ed{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em{font-size:12px;color:var(--muted)}
+.ec{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;margin-top:3px;font-weight:600}
+.ea{font-size:15px;font-weight:700;white-space:nowrap}
+.ea.i{color:var(--mint-d)}.ea.g{color:var(--pch-d)}
+.db{background:none;border:none;color:var(--muted);cursor:pointer;padding:5px;border-radius:8px;opacity:.45;font-size:18px;transition:opacity .15s}
+.db:hover{opacity:1;color:var(--pch-d)}
+.emp{text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:14px}
+.emp i{font-size:38px;display:block;margin-bottom:10px;opacity:.3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>&#127974; Mi registro mensual</h1>
+    <p>Registra tus ingresos y gastos — el resumen se actualiza al instante</p>
+    <span class="badge" id="mbadge"></span>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><div class="iw ii"><i class="ti ti-trending-up"></i></div><div class="lbl">Ingresos</div><div class="amt pos" id="ti">S/ 0.00</div></div>
+    <div class="sc"><div class="iw ig"><i class="ti ti-trending-down"></i></div><div class="lbl">Gastos</div><div class="amt neg" id="tg">S/ 0.00</div></div>
+    <div class="sc"><div class="iw ib"><i class="ti ti-wallet"></i></div><div class="lbl">Balance</div><div class="amt" id="tb">S/ 0.00</div></div>
+  </div>
+
+  <div class="fc">
+    <h2><i class="ti ti-plus-circle"></i> Agregar movimiento</h2>
+    <div class="tt">
+      <button class="tb ai" id="bi" onclick="setT('Ingreso')"><i class="ti ti-arrow-up-circle"></i> Ingreso</button>
+      <button class="tb" id="bg" onclick="setT('Gasto')"><i class="ti ti-arrow-down-circle"></i> Gasto</button>
+    </div>
+    <div class="fg">
+      <div class="gr"><label>Descripción</label><input id="dd" type="text" placeholder="Ej: Sueldo, supermercado..."/></div>
+      <div class="gr"><label>Monto (S/.)</label><input id="dm" type="number" placeholder="0.00" min="0" step="0.01"/></div>
+      <div class="gr"><label>Fecha</label><input id="df" type="date"/></div>
+      <div class="gr"><label>Categoría</label><select id="dc"></select></div>
+    </div>
+    <div class="gr" style="margin-top:10px"><label>Notas (opcional)</label><input id="dn" type="text" placeholder="Cualquier detalle adicional..."/></div>
+    <button class="ab" onclick="add()"><i class="ti ti-plus"></i> Agregar</button>
+  </div>
+
+  <div class="lc">
+    <div class="lh">
+      <h2><i class="ti ti-list"></i> Movimientos</h2>
+      <div class="fr">
+        <button class="fp on" onclick="setF('Todos',this)">Todos</button>
+        <button class="fp" onclick="setF('Ingreso',this)">Ingresos</button>
+        <button class="fp" onclick="setF('Gasto',this)">Gastos</button>
+      </div>
+    </div>
+    <div id="el"></div>
+  </div>
+</div>
+
+<script>
+const CATS={Ingreso:["Salario","Freelance","Negocio","Inversiones","Otros ingresos"],Gasto:["Alimentación","Transporte","Vivienda","Salud","Educación","Entretenimiento","Ropa","Servicios","Otros gastos"]};
+const ICONS={"Salario":"ti-briefcase","Freelance":"ti-device-laptop","Negocio":"ti-building-store","Inversiones":"ti-chart-line","Otros ingresos":"ti-coins","Alimentación":"ti-bowl","Transporte":"ti-car","Vivienda":"ti-home","Salud":"ti-heart","Educación":"ti-book","Entretenimiento":"ti-device-tv","Ropa":"ti-hanger","Servicios":"ti-plug","Otros gastos":"ti-dots-circle-horizontal"};
+const BG={"Salario":"#E1F5EE","Freelance":"#E6F1FB","Negocio":"#FAEEDA","Inversiones":"#EEEDFE","Otros ingresos":"#FBEAF0","Alimentación":"#FAECE7","Transporte":"#FAEEDA","Vivienda":"#E6F1FB","Salud":"#FBEAF0","Educación":"#EEEDFE","Entretenimiento":"#E1F5EE","Ropa":"#FBEAF0","Servicios":"#FAEEDA","Otros gastos":"#EEEDFE"};
+const CO={"Salario":"#085041","Freelance":"#0C447C","Negocio":"#633806","Inversiones":"#3C3489","Otros ingresos":"#72243E","Alimentación":"#712B13","Transporte":"#633806","Vivienda":"#0C447C","Salud":"#72243E","Educación":"#3C3489","Entretenimiento":"#085041","Ropa":"#72243E","Servicios":"#633806","Otros gastos":"#3C3489"};
+let entries=[],tipo="Ingreso",fil="Todos";
+
+(function(){
+  const now=new Date();
+  document.getElementById("mbadge").textContent=now.toLocaleDateString("es-PE",{month:"long",year:"numeric"});
+  document.getElementById("df").value=now.toISOString().split("T")[0];
+  upCats();render();
+})();
+
+function setT(t){tipo=t;document.getElementById("bi").className="tb"+(t==="Ingreso"?" ai":"");document.getElementById("bg").className="tb"+(t==="Gasto"?" ag":"");upCats();}
+function upCats(){const s=document.getElementById("dc");s.innerHTML=CATS[tipo].map(c=>`<option>${c}</option>`).join("");}
+function setF(f,el){fil=f;document.querySelectorAll(".fp").forEach(p=>p.classList.remove("on"));el.classList.add("on");render();}
+function add(){
+  const d=document.getElementById("dd").value.trim();
+  const m=parseFloat(document.getElementById("dm").value);
+  const f=document.getElementById("df").value;
+  const c=document.getElementById("dc").value;
+  const n=document.getElementById("dn").value.trim();
+  if(!d||!m||!f){document.getElementById("dd").focus();return;}
+  entries.unshift({id:Date.now(),tipo,d,m,f,c,n});
+  document.getElementById("dd").value="";document.getElementById("dm").value="";document.getElementById("dn").value="";
+  render();
+}
+function del(id){entries=entries.filter(e=>e.id!==id);render();}
+function fmt(n){return"S/ "+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function render(){
+  const ing=entries.filter(e=>e.tipo==="Ingreso").reduce((s,e)=>s+e.m,0);
+  const gas=entries.filter(e=>e.tipo==="Gasto").reduce((s,e)=>s+e.m,0);
+  const bal=ing-gas;
+  document.getElementById("ti").textContent=fmt(ing);
+  document.getElementById("tg").textContent=fmt(gas);
+  const be=document.getElementById("tb");be.textContent=fmt(bal);be.className="amt"+(bal>0?" pos":bal<0?" neg":"");
+  const list=document.getElementById("el");
+  const filt=fil==="Todos"?entries:entries.filter(e=>e.tipo===fil);
+  if(!filt.length){list.innerHTML='<div class="emp"><i class="ti ti-inbox"></i>Aún no hay movimientos.<br>¡Agrega tu primer registro arriba!</div>';return;}
+  list.innerHTML=filt.map(e=>{
+    const ic=ICONS[e.c]||"ti-circle";
+    const ds=e.f?new Date(e.f+"T12:00:00").toLocaleDateString("es-PE",{day:"2-digit",month:"short"}):"";
+    return`<div class="en"><div class="ei ${e.tipo==="Ingreso"?"i":"g"}"><i class="ti ${ic}"></i></div><div><div class="ed">${e.d}</div><div class="em">${ds}${e.n?" · "+e.n:""}</div><span class="ec" style="background:${BG[e.c]||"#EEEDFE"};color:${CO[e.c]||"#3C3489"}">${e.c}</span></div><div class="ea ${e.tipo==="Ingreso"?"i":"g"}">${e.tipo==="Ingreso"?"+":"-"}${fmt(e.m)}</div><button class="db" onclick="del(${e.id})" aria-label="Eliminar"><i class="ti ti-trash"></i></button></div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
